@@ -4,8 +4,6 @@ import { Stack, Redirect } from 'expo-router'
 export default function AuthLayout() {
   const { isAuthenticated } = useAuth()
 
-  if (isAuthenticated === null) return null
-
   if (isAuthenticated) {
     return <Redirect href="/" />
   }
