@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { View, Button, Pressable, Text } from 'react-native'
 import { Audio } from 'expo-av'
 import { colors } from '@/constants/color'
+import { Ionicons } from '@expo/vector-icons'
 
 type Props = {
   uri: string
@@ -40,12 +41,13 @@ const MusicPlayerNative: React.FC<Props> = ({ uri }) => {
   return (
     <View>
       <Pressable
-        className="bg-primary px-4 py-3 rounded-md"
+        className="flex flex-row justify-center items-center gap-2 bg-primary px-4 py-3 rounded-md"
         onPress={togglePlay}
       >
         <Text className="text-white text-center">
           {isPlaying ? 'Pause' : 'Play'}
-        </Text>{' '}
+        </Text>
+        <Ionicons name={isPlaying ? 'pause' : 'play'} size={20} color="white" />
       </Pressable>
     </View>
   )

@@ -3,13 +3,10 @@ import { storage } from '@/utils/storage'
 import axios from 'axios'
 import { useRouter } from 'expo-router'
 import { setAuthState } from '@/utils/authManager'
-
-const baseUrl = __DEV__
-  ? 'http://192.168.85.98:5000/api/'
-  : 'https://your-production-api.com/api/'
+import { API_BASE_URL } from '@/constants/baseUrl'
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl,
+  baseUrl: API_BASE_URL,
   prepareHeaders: async (headers) => {
     const token = await storage.getItem('accessToken')
     if (token) {

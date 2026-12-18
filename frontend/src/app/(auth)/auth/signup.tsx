@@ -7,6 +7,7 @@ import RHFInput from '@/ui/RHFInput'
 import ActionButton from '@/ui/ActionButton'
 import useCheckTokenExpiration from '@/hooks/useCheckTokenExpiration'
 import { useSignupMutation } from '@/services/AuthApi'
+import { handleMutation } from '@/utils/handleMutations'
 
 //form schema
 export const signupSchema = z.object({
@@ -52,16 +53,14 @@ export default function Signup() {
 
   //functions
   const onSubmit = async (data: SignupFormData) => {
-    try {
-      const res = await Signup(data)
-      if (res?.data?.isSuccess) {
+    handleMutation({
+      mutationFn: () => Signup(data).unwrap(),
+      successMessage: 'Sign up successfully',
+      onSuccess: async (res) => {
         router.navigate('/auth/login')
-      } else {
-        console.log('Signup failed:', res.data.message)
-      }
-    } catch (err) {
-      console.log('Signup failed:', err)
-    }
+      },
+      toastPosition: 'bottom',
+    })
   }
 
   return (
@@ -77,7 +76,7 @@ export default function Signup() {
         placeholder="first name"
         errors={errors}
         keyboardType="default"
-        editable={SignupLoading}
+        editable={!SignupLoading}
       />
       {/* Email */}
       <RHFInput
@@ -86,7 +85,7 @@ export default function Signup() {
         placeholder="email"
         errors={errors}
         keyboardType="email-address"
-        editable={SignupLoading}
+        editable={!SignupLoading}
       />
 
       {/* Password */}
@@ -96,7 +95,7 @@ export default function Signup() {
         placeholder="password"
         errors={errors}
         keyboardType="visible-password"
-        editable={SignupLoading}
+        editable={!SignupLoading}
       />
 
       {/* Submit */}

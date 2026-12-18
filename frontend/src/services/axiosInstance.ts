@@ -2,8 +2,7 @@ import axios from 'axios'
 import { storage } from '@/utils/storage'
 import { router } from 'expo-router'
 import { setAuthState } from '@/utils/authManager'
-
-const API_BASE_URL = 'http://localhost:5000/api/'
+import { API_BASE_URL } from '@/constants/baseUrl'
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,

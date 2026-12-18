@@ -56,7 +56,7 @@ export default function Index() {
     const res = await AddMood(value).unwrap()
     setData(res)
   }
-
+  console.log('topMood.label:', data?.topMood.label, typeof data?.topMood.label)
   return (
     <ScreenWrapper>
       <View className="gap-4">
@@ -80,11 +80,13 @@ export default function Index() {
       </View>
       {data && (
         <View className="flex gap-5 mt-10">
-          <Text className="text-2xl">Main Feel: {data.topMood.label}</Text>
+          <Text className="text-2xl">
+            Main Feel: {data?.topMood?.label || ''}
+          </Text>
           <View>
             <MoodChartMobile data={data.moods} loading={AddMoodLoading} />
           </View>
-          <Text>{data.resources.quote}</Text>
+          <Text>{data.resources.quote || ''}</Text>
           <Image
             source={{ uri: getAbsoluteUrl(data.resources.image) }}
             style={{ width: '100%', height: 200, borderRadius: 8 }}

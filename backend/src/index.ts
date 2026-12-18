@@ -12,12 +12,12 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 const app = express()
-const port = process.env.PORT || 5000
+const port = process.env.PORT
 
 // Middlewares
 app.use(cors())
 app.use(express.json())
-app.use('/static', express.static(path.join(__dirname, '..', 'public')))
+app.use('/api/static', express.static(path.join(__dirname, '..', 'public')))
 app.use(cookieParser())
 // Routes
 app.use('/api/auth', authRoutes)
@@ -35,7 +35,7 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 connectDB()
 app
   .listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`)
+    console.log(`Server is running on ${port}`)
   })
   .on('error', (err) => {
     console.error('❌ Server failed to start:', err)

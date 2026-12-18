@@ -1,5 +1,5 @@
-const Backend_BASE_URL = 'http://192.168.85.98:5000'
+import { API_BASE_URL } from '@/constants/baseUrl'
 
 export const getAbsoluteUrl = (relativePath: string) => {
-  return `${Backend_BASE_URL}${relativePath}`
+  return `${API_BASE_URL}${relativePath}`
 }

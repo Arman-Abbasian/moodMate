@@ -97,6 +97,9 @@ export default function AllMoodsChartMobile({
           className="w-full"
           scrollEventThrottle={16}
           nestedScrollEnabled={true}
+          directionalLockEnabled={true}
+          scrollsToTop={false}
+          keyboardShouldPersistTaps="handled"
         >
           <LineChart
             data={data}

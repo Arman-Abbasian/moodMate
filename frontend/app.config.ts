@@ -5,13 +5,28 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const isDev = process.env.NODE_ENV !== 'production'
 
   return {
-    name: 'frontend', // ✅ اجباری
-    slug: 'frontend', // ✅ اجباری
+    ...config,
+    name: 'Mood Mate',
+    slug: 'mood-mate',
     version: '1.0.0',
+    owner: 'abasian.arman',
+
+    runtimeVersion: {
+      policy: 'appVersion',
+    },
+
+    updates: {
+      url: 'https://u.expo.dev/d7acbc1f-1e09-479b-80bd-efcc08e9ed74',
+    },
+
     extra: {
+      ...config.extra,
       apiUrl: isDev
-        ? 'http://192.168.1.100:5000/api/'
-        : 'https://api.yourproduction.com',
+        ? 'https://express-mood-mate.chbk.app/api/'
+        : 'https://express-mood-mate.chbk.app/api/',
+      eas: {
+        projectId: 'd7acbc1f-1e09-479b-80bd-efcc08e9ed74',
+      },
     },
   }
 }

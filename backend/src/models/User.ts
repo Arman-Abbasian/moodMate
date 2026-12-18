@@ -25,15 +25,15 @@ const userSchema = new mongoose.Schema<IUser>({
     type: String,
     required: [true, 'Password is required'],
   },
-  birthday: {
-    type: Date,
-    required: [true, 'birthday is required'],
-  },
-  country: {
-    type: String,
-    required: [true, 'country is required'],
-    maxlength: [100, 'Country name must be less than 100 characters'],
-  },
+  // birthday: {
+  //   type: Date,
+  //   required: [true, 'birthday is required'],
+  // },
+  // country: {
+  //   type: String,
+  //   required: [true, 'country is required'],
+  //   maxlength: [100, 'Country name must be less than 100 characters'],
+  // },
 })
 
 export const User: Model<IUser> = mongoose.model<IUser>('User', userSchema)
