@@ -1,0 +1,15 @@
+# Environment secrets
+**/.env
+**/.env*.local
+
+# Dependencies & build outputs
+**/node_modules/
+**/dist/
+frontend/.expo/
+frontend/web-build/
+frontend/android/
+frontend/ios/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
