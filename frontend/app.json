@@ -44,7 +44,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "apiUrl": "https://express-mood-mate.chbk.app/api/",
+      "apiUrl": "https://mood-mate-native.netlify.app/api/",
       "eas": {
         "projectId": "d7acbc1f-1e09-479b-80bd-efcc08e9ed74"
       }

@@ -1,7 +1,15 @@
 [build]
-  base = "frontend"
-  command = "npm run build:web"
-  publish = "dist"
+  command = "npm ci --prefix backend && npm ci --prefix frontend && npm run build:web --prefix frontend && mkdir -p frontend/dist/api && cp -r backend/public frontend/dist/api/static"
+  publish = "frontend/dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
 
 [[redirects]]
   from = "/*"

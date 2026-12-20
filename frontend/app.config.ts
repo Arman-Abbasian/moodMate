@@ -22,8 +22,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     extra: {
       ...config.extra,
       apiUrl: isDev
-        ? 'https://express-mood-mate.chbk.app/api/'
-        : 'https://express-mood-mate.chbk.app/api/',
+        ? 'https://mood-mate-native.netlify.app/api/'
+        : 'https://mood-mate-native.netlify.app/api/',
       eas: {
         projectId: 'd7acbc1f-1e09-479b-80bd-efcc08e9ed74',
       },
