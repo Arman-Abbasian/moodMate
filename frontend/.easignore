@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+web-build/
+.expo/
+android/
+ios/
+
+# Local & parent artifacts
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.tsbuildinfo
+.env*.local
+npm-debug.*
+yarn-debug.*
+yarn-error.*

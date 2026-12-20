@@ -6,11 +6,8 @@
 
 ## 🔗 دسترسی و دمو (Demo & Download)
 
-> لینک‌های زیر را بعد از دیپلوی روی Vercel و ساخت APK با EAS جایگزین کنید:
-
-- 🌐 **نسخه وب (Live Demo):** [مشاهده آنلاین در مرورگر](https://YOUR-VERCEL-LINK.vercel.app)
-- 📱 **نسخه اندروید (قابل نصب روی گوشی):** [دانلود فایل APK](https://github.com/Arman-Abbasian/moodMate/releases/latest)
-- 🔐 **حساب تست دمو (اختیاری):** `demo@example.com` / `123456`
+- 🌐 **نسخه وب (Live Demo روی Netlify):** [مشاهده آنلاین در مرورگر](https://YOUR-NETLIFY-LINK.netlify.app)
+- 📱 **نسخه اندروید (قابل نصب روی گوشی):** [دانلود آخرین فایل APK](https://github.com/Arman-Abbasian/moodMate/releases/latest)
 
 ---
 
@@ -27,6 +24,7 @@
 - پخش‌کننده موزیک متناسب با وضعیت روحی (نسخه Native با `expo-av` و نسخه Web)
 - احراز هویت با JWT و ذخیره‌سازی امن (`expo-secure-store` در موبایل و `AsyncStorage` در وب)
 - بک‌اند اختصاصی با Express، MongoDB (Mongoose) و اعتبارسنجی Zod
+- ساخت خودکار APK با GitHub Actions و انتشار در GitHub Releases
 
 ---
 
@@ -34,6 +32,7 @@
 
 - **Mobile & Web Frontend:** React Native, Expo (SDK 53), Expo Router, TypeScript, NativeWind (Tailwind CSS), Redux Toolkit, React Hook Form + Zod, Axios
 - **Backend:** Node.js, Express 5, TypeScript, MongoDB, Mongoose, JWT, bcryptjs
+- **CI/CD & Hosting:** GitHub Actions (Android APK Build), Netlify (Web Demo)
 
 ---
 
@@ -46,15 +45,9 @@ npm install
 npm start
 ```
 
-### گرفتن خروجی وب استاتیک
+### گرفتن خروجی وب استاتیک (برای Netlify)
 ```bash
 cd frontend
 npm run build:web
 ```
-
-### ساخت فایل نصب اندروید (APK) با Expo EAS
-```bash
-cd frontend
-npx eas-cli login
-npm run build:apk
-```
+خروجی در پوشه `frontend/dist` ساخته می‌شود و با تنظیمات `netlify.toml` به‌صورت خودکار روی Netlify دیپلوی می‌شود.
