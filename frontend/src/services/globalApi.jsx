@@ -1,7 +1,7 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query'
 import { storage } from '@/utils/storage'
 import axios from 'axios'
-import { useRouter } from 'expo-router'
+import { router } from 'expo-router'
 import { setAuthState } from '@/utils/authManager'
 import { API_BASE_URL } from '@/constants/baseUrl'
 
@@ -18,17 +18,19 @@ const rawBaseQuery = fetchBaseQuery({
 })
 
 export const baseQueryWithReauth = async (args, api, extraOptions) => {
-  const router = useRouter()
   let result = await rawBaseQuery(args, api, extraOptions)
+  const requestUrl = typeof args === 'string' ? args : args?.url
+  const isAuthEndpoint =
+    requestUrl === 'auth/login' || requestUrl === 'auth/signup'
 
-  if (result.error?.status === 401) {
+  if (result.error?.status === 401 && !isAuthEndpoint) {
     const refreshToken = await storage.getItem('refreshToken')
 
     if (refreshToken) {
       try {
         const res = await axios.post(
-          `${baseUrl}auth/refreshToken`,
-          {},
+          `${API_BASE_URL}auth/refreshToken`,
+          { refreshToken },
           {
             headers: {
               Authorization: `Bearer ${refreshToken}`,
@@ -36,15 +38,14 @@ export const baseQueryWithReauth = async (args, api, extraOptions) => {
           }
         )
 
-        const newAccessToken = res.data?.accessToken
-        const newRefreshToken = res.data?.refreshToken
+        const payload = res.data?.data ?? res.data
+        const newAccessToken = payload?.accessToken
+        const newRefreshToken = payload?.refreshToken
 
         if (newAccessToken && newRefreshToken) {
-          // ✅ ذخیره توکن‌های جدید
           await storage.setItem('accessToken', newAccessToken)
           await storage.setItem('refreshToken', newRefreshToken)
 
-          // دوباره اجرا کن با access token جدید
           result = await rawBaseQuery(args, api, extraOptions)
         }
       } catch (err) {

@@ -6,7 +6,7 @@
 
 ## 🔗 دسترسی و دمو (Demo & Download)
 
-- 🌐 **نسخه وب (Live Demo روی Netlify):** [مشاهده آنلاین در مرورگر](https://YOUR-NETLIFY-LINK.netlify.app)
+- 🌐 **نسخه وب (Live Demo روی Netlify):** [مشاهده آنلاین در مرورگر](https://mood-mate-native.netlify.app)
 - 📱 **نسخه اندروید (قابل نصب روی گوشی):** [دانلود آخرین فایل APK](https://github.com/Arman-Abbasian/moodMate/releases/latest)
 
 ---
