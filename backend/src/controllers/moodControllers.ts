@@ -21,13 +21,28 @@ export const moodController = async (req: MoodRequest, res: Response) => {
   try {
     const { mood } = req.body
 
+    if (!process.env.HUGGINGFACE_API_TOKEN) {
+      res.status(500).json({
+        error: 'AI mood detection failed.',
+        details: 'HUGGINGFACE_API_TOKEN environment variable is not defined',
+      })
+      return
+    }
+
     const response = await app.post(
       'https://router.huggingface.co/hf-inference/models/bhadresh-savani/distilbert-base-uncased-emotion',
       { inputs: mood },
       { timeout: 8500 }
     )
 
-    const result = response.data.flat()
+    const result = Array.isArray(response.data) ? response.data.flat() : []
+    if (!result.length) {
+      res.status(502).json({
+        error: 'AI mood detection failed.',
+        details: response.data?.error || 'Empty response from Hugging Face',
+      })
+      return
+    }
     const sorted = result.sort((a: any, b: any) => b.score - a.score)
     const simplified: MoodItem[] = sorted.map((item: MoodItem) => ({
       label: item.label,
@@ -51,9 +66,16 @@ export const moodController = async (req: MoodRequest, res: Response) => {
       moods: simplified,
       resources,
     })
-  } catch (error) {
-    console.error(error)
-    res.status(500).json({ error: 'AI mood detection failed.' })
+  } catch (error: any) {
+    const status = error?.response?.status
+    const upstream = error?.response?.data
+    console.error('AI mood detection error:', status, upstream || error?.message)
+    res.status(500).json({
+      error: 'AI mood detection failed.',
+      status: status || 500,
+      details:
+        upstream?.error || upstream?.message || error?.message || 'Unknown error',
+    })
   }
 }
 
