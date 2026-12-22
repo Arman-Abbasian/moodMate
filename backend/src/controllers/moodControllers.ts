@@ -22,8 +22,9 @@ export const moodController = async (req: MoodRequest, res: Response) => {
     const { mood } = req.body
 
     const response = await app.post(
-      'https://api-inference.huggingface.co/models/bhadresh-savani/distilbert-base-uncased-emotion',
-      { inputs: mood }
+      'https://router.huggingface.co/hf-inference/models/bhadresh-savani/distilbert-base-uncased-emotion',
+      { inputs: mood },
+      { timeout: 8500 }
     )
 
     const result = response.data.flat()

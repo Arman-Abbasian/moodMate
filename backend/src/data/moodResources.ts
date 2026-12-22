@@ -11,7 +11,6 @@ export const moodResources: Record<
     music: [
       'static/music/joy/joy1.mp3',
       'static/music/joy/joy2.mp3',
-      'static/music/joy/joy3.mp3',
     ],
     quotes: [
       '“Joy is not in things; it is in us.” — Richard Wagner',
@@ -27,8 +26,6 @@ export const moodResources: Record<
     music: [
       'static/music/sadness/sadness1.mp3',
       'static/music/sadness/sadness2.mp3',
-      'static/music/sadness/sadness3.mp3',
-      'static/music/sadness/sadness4.mp3',
     ],
     quotes: [
       '“The word ‘happy’ would lose its meaning if it were not balanced by sadness.” — Carl Jung',
@@ -41,7 +38,6 @@ export const moodResources: Record<
     music: [
       'static/music/anger/anger1.mp3',
       'static/music/anger/anger2.mp3',
-      'static/music/anger/anger3.mp3',
     ],
     quotes: [
       '“Holding onto anger is like drinking poison and expecting the other person to die.” — Buddha',
@@ -54,7 +50,6 @@ export const moodResources: Record<
     music: [
       'static/music/fear/fear1.mp3',
       'static/music/fear/fear2.mp3',
-      'static/music/fear/fear3.mp3',
     ],
     quotes: [
       '“Do one thing every day that scares you.” — Eleanor Roosevelt',
@@ -67,7 +62,6 @@ export const moodResources: Record<
     music: [
       'static/music/love/love1.mp3',
       'static/music/love/love2.mp3',
-      'static/music/love/love3.mp3',
     ],
     quotes: [
       'Love is not about how many days, months, or years you have been together. Love is about how much you love each other every single day.',
@@ -78,8 +72,8 @@ export const moodResources: Record<
   },
   surprise: {
     images: [
-      'static/image/surprise/surprise1.jpg',
-      'static/image/surprise/surprise2.jpg',
+      'static/image/surprise/fear2.jpg',
+      'static/image/surprise/suprise2.jpg',
     ],
     music: [
       'static/music/surprise/surprise1.mp3',
