@@ -1,15 +1,10 @@
 import { Request, Response } from 'express'
 import { moodResources } from '../data/moodResources'
-import app from '../services/axios/axiosInstance'
 import { getRandomItem } from '../utils/getRandomItem'
 import Mood from '../models/Mood'
 import { sendError, sendSuccess } from '../utils/sendResponses'
 import dayjs from 'dayjs'
-
-interface MoodItem {
-  label: string
-  score: number
-}
+import { detectMoodEmotions } from '../utils/emotionAnalyzer'
 
 interface MoodRequest extends Request {
   body: {
@@ -20,34 +15,7 @@ interface MoodRequest extends Request {
 export const moodController = async (req: MoodRequest, res: Response) => {
   try {
     const { mood } = req.body
-
-    if (!process.env.HUGGINGFACE_API_TOKEN) {
-      res.status(500).json({
-        error: 'AI mood detection failed.',
-        details: 'HUGGINGFACE_API_TOKEN environment variable is not defined',
-      })
-      return
-    }
-
-    const response = await app.post(
-      'https://router.huggingface.co/hf-inference/models/bhadresh-savani/distilbert-base-uncased-emotion',
-      { inputs: mood },
-      { timeout: 8500 }
-    )
-
-    const result = Array.isArray(response.data) ? response.data.flat() : []
-    if (!result.length) {
-      res.status(502).json({
-        error: 'AI mood detection failed.',
-        details: response.data?.error || 'Empty response from Hugging Face',
-      })
-      return
-    }
-    const sorted = result.sort((a: any, b: any) => b.score - a.score)
-    const simplified: MoodItem[] = sorted.map((item: MoodItem) => ({
-      label: item.label,
-      score: Math.round(item.score * 100),
-    }))
+    const { moods: simplified } = await detectMoodEmotions(mood)
     const topMood = simplified[0]
     const allResources = moodResources[topMood.label.toLocaleLowerCase()]
     const resources = {
@@ -57,7 +25,7 @@ export const moodController = async (req: MoodRequest, res: Response) => {
     }
 
     await Mood.create({
-      userId: req.userId, // مطمئن شو middleware احراز هویت، userId رو اضافه می‌کنه
+      userId: req.userId,
       topMood,
       moods: simplified,
     })
@@ -67,14 +35,10 @@ export const moodController = async (req: MoodRequest, res: Response) => {
       resources,
     })
   } catch (error: any) {
-    const status = error?.response?.status
-    const upstream = error?.response?.data
-    console.error('AI mood detection error:', status, upstream || error?.message)
+    console.error('Mood controller error:', error?.message || error)
     res.status(500).json({
       error: 'AI mood detection failed.',
-      status: status || 500,
-      details:
-        upstream?.error || upstream?.message || error?.message || 'Unknown error',
+      details: error?.message || 'Unknown error',
     })
   }
 }
