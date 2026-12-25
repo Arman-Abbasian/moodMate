@@ -1,53 +1,36 @@
-# Mood Mate 📱✨
+# Mood Mate
 
-اپلیکیشن موبایل (و نسخه وب) مدیریت و پایش وضعیت روحی روزانه، ساخته شده با **React Native (Expo SDK 53)**، **TypeScript**، **NativeWind**، **Redux Toolkit** و بک‌اند **Node.js / Express / MongoDB**.
-
----
-
-## 🔗 دسترسی و دمو (Demo & Download)
-
-- 🌐 **نسخه وب (Live Demo روی Netlify):** [مشاهده آنلاین در مرورگر](https://mood-mate-native.netlify.app)
-- 📱 **نسخه اندروید (قابل نصب روی گوشی):** [دانلود آخرین فایل APK](https://github.com/Arman-Abbasian/moodMate/releases/latest)
+A cross-platform **React Native (Expo)** & **Web** mobile application for daily mood tracking, emotion analysis, and personalized audio/visual recommendations, backed by **Node.js**, **Express**, **MongoDB Atlas**, and **Netlify Functions**.
 
 ---
 
-## 📸 اسکرین‌شات‌های نسخه موبایل
+## Live Demo & Download
 
-> پیشنهاد می‌شود ۳ تا ۴ اسکرین‌شات واقعی از گوشی (صفحه ورود، ثبت مود، آمار و نمودارها، پخش موزیک) در پوشه `docs/screenshots` قرار دهید و اینجا لینک بدهید.
-
----
-
-## ✨ امکانات کلیدی
-
-- ثبت و دسته‌بندی حال‌وهوای روزانه
-- نمودارهای آماری و تحلیل روند مودها (پشتیبانی اختصاصی موبایل و وب)
-- پخش‌کننده موزیک متناسب با وضعیت روحی (نسخه Native با `expo-av` و نسخه Web)
-- احراز هویت با JWT و ذخیره‌سازی امن (`expo-secure-store` در موبایل و `AsyncStorage` در وب)
-- بک‌اند اختصاصی با Express، MongoDB (Mongoose) و اعتبارسنجی Zod
-- ساخت خودکار APK با GitHub Actions و انتشار در GitHub Releases
+- **Web App (Live Demo):** [mood-mate-native.netlify.app](https://mood-mate-native.netlify.app)
+- **Android App (Direct APK Download):** [Download mood-mate.apk](https://github.com/Arman-Abbasian/moodMate/releases/latest/download/mood-mate.apk) · [All Releases](https://github.com/Arman-Abbasian/moodMate/releases/latest)
 
 ---
 
-## 🛠 تکنولوژی‌ها
+## Mobile Screenshots
 
-- **Mobile & Web Frontend:** React Native, Expo (SDK 53), Expo Router, TypeScript, NativeWind (Tailwind CSS), Redux Toolkit, React Hook Form + Zod, Axios
-- **Backend:** Node.js, Express 5, TypeScript, MongoDB, Mongoose, JWT, bcryptjs
-- **CI/CD & Hosting:** GitHub Actions (Android APK Build), Netlify (Web Demo)
+| Sign Up | Login | Mood Analysis & Music | Statistics |
+| :---: | :---: | :---: | :---: |
+| <img src="./docs/screenshots/signup.jpg" width="200" alt="Sign Up Screen" /> | <img src="./docs/screenshots/login.jpg" width="200" alt="Login Screen" /> | <img src="./docs/screenshots/home.jpg" width="200" alt="Mood Analysis Screen" /> | <img src="./docs/screenshots/statistics.jpg" width="200" alt="Statistics Screen" /> |
 
 ---
 
-## 🚀 اجرا و بیلد پروژه
+## Key Features
 
-### اجرای فرانت‌اند (`frontend`)
-```bash
-cd frontend
-npm install
-npm start
-```
+- **Emotion Analysis:** Analyzes journal entries across 6 emotions (`joy`, `sadness`, `anger`, `fear`, `love`, `surprise`) with percentage breakdown charts.
+- **Personalized Mood Content:** Recommends a matching quote, mood imagery, and music track (native audio player with `expo-av` on mobile and HTML5 audio on web).
+- **Mood History & Statistics:** Interactive timeline and bar charts to review emotional trends over time (`day`, `week`, `month`, `year`).
+- **Authentication & Security:** JWT access/refresh token flow with `expo-secure-store` on mobile and `AsyncStorage` on web.
+- **Cross-Platform UI:** Built once with Expo Router and NativeWind (Tailwind CSS) for both Android and Web.
 
-### گرفتن خروجی وب استاتیک (برای Netlify)
-```bash
-cd frontend
-npm run build:web
-```
-خروجی در پوشه `frontend/dist` ساخته می‌شود و با تنظیمات `netlify.toml` به‌صورت خودکار روی Netlify دیپلوی می‌شود.
+---
+
+## Tech Stack
+
+- **Mobile & Web Frontend:** React Native, Expo (SDK 53), Expo Router, TypeScript, NativeWind, Redux Toolkit (RTK Query), React Hook Form, Zod, Axios
+- **Backend & Database:** Node.js, Express 5, TypeScript, MongoDB Atlas, Mongoose, JWT, bcryptjs, Serverless HTTP
+- **CI/CD & Hosting:** GitHub Actions (Automated Android APK Builds & Releases), Netlify (Static Web + Serverless API + Media CDN)
